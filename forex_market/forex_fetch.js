@@ -57,9 +57,10 @@ const fetchAllNews = async () => {
 
       } catch (err) {
 
-        console.log(
-          `❌ Failed Query: ${q}`
-        );
+        console.log(`❌ Failed Query: ${q}`);
+  console.log("Status:", err.response?.status);
+  console.log("Data:", err.response?.data);
+  console.log("Message:", err.message);
 
       }
 
@@ -121,16 +122,17 @@ const fetchAllNews = async () => {
 
 async function Cleangnewsdata() {
   let arr= await fetchAllNews()
-  let final= arr.map((v)=>{
-let {title,description,content}=v
-return {title,description,content}
-  })
+//   let final= arr.map((v)=>{
+// let {title,description,content}=v
 
-  return final
+// return {title,description,content}
+//   })
+console.log(arr)
+  // return final
 }
 
 
-
+Cleangnewsdata()
 
 
 

@@ -1,7 +1,7 @@
 const OpenAI = require("openai");
 
 const client = new OpenAI({
-  apiKey: process.env.groq_api_key1,
+  apiKey: process.env.groq_api_key1 ,
   baseURL: "https://api.groq.com/openai/v1",
 });
 

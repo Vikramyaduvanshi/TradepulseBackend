@@ -1,11 +1,8 @@
-
-const { Calender, Finalanalysedforex } = require("../modal/modal")
-const Fetchcomineddata = require("./fetch_data_from_db")
-// const Cleanedforexfactorydata= require("./Forex_factory_news")
-const Cleangnewsdata = require("./forex_fetch")
+const { Calender, Finalanalysedforex } = require("../modal/modal");
+const ForexTechnicalData = require("./forex_technical");
+const forexMarketAnalysis = require("./ForexAianalyses");
 const { gnewsdatafromdb } = require("./forex_fetch");
-const ForexTechnicalData = require("./forex_technical")
-const forexMarketAnalysis = require("./ForexAianalyses")
+// Fetchcomineddata aur Cleangnewsdata abhi use nahi ho rahe, isliye hata diye
 
 let pairs = [
   // Major Pairs
@@ -22,10 +19,8 @@ let pairs = [
   "audjpy", "audcad", "audnzd", "nzdjpy",
 
   // Metals
-  "gold", "silver"
+  "gold", "silver",
 ];
-let pairstechincaldata=[]
-
 
 async function fetchcalenderdata() {
   const targetDates = [];
@@ -33,67 +28,56 @@ async function fetchcalenderdata() {
 
   // Aaj ka din milakar agle 3 din (Total 4 days: 0, 1, 2, 3)
   for (let i = 0; i < 4; i++) {
-    const nextDate = new Date();
+    const nextDate = new Date(now);
     nextDate.setDate(now.getDate() + i);
 
-    // Same wahi format banana jo aapke database me store hai (e.g., "Tue Jun 23")
-    const formattedDate = nextDate.toDateString()
+    // Same wahi format jo database me store hai (e.g., "Tue Jun 23")
+    const formattedDate = nextDate
+      .toDateString()
       .split(" ")
       .slice(0, 3)
-      .map((item, index) => index === 2 ? String(Number(item)) : item)
+      .map((item, index) => (index === 2 ? String(Number(item)) : item))
       .join(" ");
 
     targetDates.push(formattedDate);
   }
 
-  // targetDates Array aisi dikhegi: ["Sun Jun 21", "Mon Jun 22", "Tue Jun 23", "Wed Jun 24"]
-
-  // MongoDB me $in operator ka use karke saari dates ka data ek sath nikalna
+  // MongoDB me $in operator se saari dates ka data ek sath
   let ds = await Calender.aggregate([
-    {
-      $match: {
-        date: { $in: targetDates }
-      }
-    },
-    {
-      // Optional: Data ko date ke hisab se sort karne ke liye (agar aap chahein)
-      $sort: { updatedAt: 1 } 
-    }
+    { $match: { date: { $in: targetDates } } },
+    { $sort: { updatedAt: 1 } },
   ]);
 
   return ds;
 }
 
+let isRunning = false; // pichla run khatam hone se pehle naya run na shuru ho
 
+async function fULL_forex_analyse() {
+  if (isRunning) return;
+  isRunning = true;
 
-async function fULL_forex_analyse(){ 
-    // let news= await Fetchcomineddata()
-     for(let v of pairs){
- let techinaldata = await ForexTechnicalData(v)
- pairstechincaldata.push(techinaldata)
+  try {
+    // Har run me naya array (pehle global tha, har run me data jud ke badhta jaata tha)
+    const pairstechincaldata = [];
 
-}
+    for (let v of pairs) {
+      try {
+        let techinaldata = await ForexTechnicalData(v);
+        pairstechincaldata.push(techinaldata);
+      } catch (e) {
+        console.log("Technical data error:", v, e.message); // ek pair fail ho to baaki chalein
+      }
+    }
 
-let next3dayscalender= await fetchcalenderdata()
-// console.log("\n")
-// console.log(next3dayscalender, "next 3 days caleneder data");
+    let next3dayscalender = await fetchcalenderdata();
+    let gnews = await gnewsdatafromdb();
+    let technical = pairstechincaldata;
 
-// let forexfactory_news = await Cleanedforexfactorydata()
-// console.log(forexfactory_news , "forexfactory_news news previous 3 hours");
+    // yha pr ai ko data dunga ye and final har pair ke liye and full market analyse krke db me store karenege
+    let previousanalysed = await Finalanalysedforex.findOne();
 
-// let gnews= (await Cleangnewsdata()).slice(0,10)
-// console.log(gnews , "gnews all all 24 hours ",gnews.length);
-
-let gnews= await gnewsdatafromdb()
-// console.log(gnews , "data from db",gnews.length,"gnews data from db");
-
-let technical=pairstechincaldata
-// console.log("pairs array me sabhi pairs ka technical data from yahoo")
-// yha pr ai ko data dunga ye and final har pair ke liye and full market analyse krke db me store karenege 
-let previousanalysed = await Finalanalysedforex.findOne()
-// console.log("previous data analysed", previousanalysed)
-
-const prompt = `
+    const prompt = `
 CURRENT TECHNICAL DATA
 
 ${JSON.stringify(technical)}
@@ -113,21 +97,17 @@ ${JSON.stringify(previousanalysed)}
 Analyze complete forex market and return JSON.
 `;
 
-const aiAnalysis = await forexMarketAnalysis(prompt);
+    const aiAnalysis = await forexMarketAnalysis(prompt);
+    console.log(aiAnalysis);
 
-// console.log(pairstechincaldata.length, "pairs technical data");
-// console.log(aiAnalysis, "final ai analyses data");
-const updated = await Finalanalysedforex.findOneAndUpdate(
-  {},
-  { analyseddata: aiAnalysis },
-  { new: true, upsert: true }
-);
-
+    // const updated = await Finalanalysedforex.findOneAndUpdate(
+    //   {},
+    //   { analyseddata: aiAnalysis },
+    //   { new: true, upsert: true }
+    // );
+  } finally {
+    isRunning = false;
+  }
 }
 
-
-
-
-
-// fULL_forex_analyse() 
-module.exports = fULL_forex_analyse   
+module.exports = fULL_forex_analyse;

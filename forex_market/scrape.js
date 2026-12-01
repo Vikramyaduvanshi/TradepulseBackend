@@ -303,3 +303,15 @@ async function autoScroll(page) {
 }
 
 module.exports = { scrapePage, extractMainContent };
+
+
+
+
+let url="https://news.google.com/rss/articles/CBMitwFBVV95cUxPeThOb3Zsdm5OWXVsdVhNVXBnUVlFSGQ5MHVOdzN5ck0tY3NtSG9rQTNQTlVsN1pLSWJaUEpWTXR4Z0d0NVJRSWxreE5qRVJPRGlwTU0tUW9renZrNVB1THA3akx4OFdJVWdJVUZfczBlUWZBb3B6a3NQTzFkS3gxdzJtRnEtQ3hzb0RHcWtrUlVRaFVZLW1PVElzRnc2WDRZSmRpY1VQSDdsdkxNa3VyOXRXWE14Q0k?oc=5"
+
+// async function main() {
+//   let res= await scrapePage(url)
+//   console.log(res)
+  
+// }
+// main()
