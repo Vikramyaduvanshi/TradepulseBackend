@@ -164,5 +164,5 @@ async function finhubMAIN() {
 }
 
 module.exports = { finhubMAIN };
-finhubMAIN();
+// finhubMAIN();
 // Direct chalane par test output

@@ -1,5 +1,5 @@
 const cheerio = require("cheerio");
-const { resolveGoogleNewsUrl } = require("./googlenewsresolver");
+const { resolveGoogleNewsUrl } = require("./googleNewsResolver")
 const { extractMainContent } = require("./scrape");
 
 const BLOCKED = /captcha-delivery\.com|datadome|px-captcha|just a moment|checking your browser/i;
@@ -131,19 +131,19 @@ async function getNewsContent(item) {
 
 module.exports = { getNewsContent };
 
-// Sirf seedha run karne par chalega (require par nahi)
-if (require.main === module) {
-  const item = {
-    headline: "Oil stocks in US strategic petroleum reserve fall to lowest level since 1982 - Reuters",
-    url: "https://news.google.com/rss/articles/CBMivwFBVV95cUxOemZ0VjlObG5vbzU4Q1pndEJWeXp2RkJWNTVNekJaRmRFNi1wY0N6WE5kUFVMeDFKOVFzTEpLdHN1Tl83VGdjSnlGZWE2TUg1MXVWaExHVnhUZE1nN0Y2NGdiYmd4LU8yV2V1MmJtZV8wV1hNZkZaRmEwTVhqT05yam1nWk1qN1RJOE9nZ0V3Z2tuUW1QWjhyck1scndTWkZTUnZVUTR2d3ZRWGpncmVIN0NwcTB1UUFVU2o0eHplNA?oc=5",
-    publishedAt: "2026-11-30T15:49:32.000Z",
-  };
+// // Sirf seedha run karne par chalega (require par nahi)
+// if (require.main === module) {
+//   const item = {
+//     headline: "Oil stocks in US strategic petroleum reserve fall to lowest level since 1982 - Reuters",
+//     url: "https://news.google.com/rss/articles/CBMivwFBVV95cUxOemZ0VjlObG5vbzU4Q1pndEJWeXp2RkJWNTVNekJaRmRFNi1wY0N6WE5kUFVMeDFKOVFzTEpLdHN1Tl83VGdjSnlGZWE2TUg1MXVWaExHVnhUZE1nN0Y2NGdiYmd4LU8yV2V1MmJtZV8wV1hNZkZaRmEwTVhqT05yam1nWk1qN1RJOE9nZ0V3Z2tuUW1QWjhyck1scndTWkZTUnZVUTR2d3ZRWGpncmVIN0NwcTB1UUFVU2o0eHplNA?oc=5",
+//     publishedAt: "2026-11-30T15:49:32.000Z",
+//   };
 
-  getNewsContent(item).then((r) => {
-    console.log("MODE:", r.mode);
-    console.log("URL:", r.url || "-");
-    console.log("LENGTH:", r.content.length);
-    console.log("----- CONTENT -----");
-    console.log(r.content);
-  });
-}
+//   getNewsContent(item).then((r) => {
+//     console.log("MODE:", r.mode);
+//     console.log("URL:", r.url || "-");
+//     console.log("LENGTH:", r.content.length);
+//     console.log("----- CONTENT -----");
+//     console.log(r.content);
+//   });
+// }
