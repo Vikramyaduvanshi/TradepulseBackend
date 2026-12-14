@@ -77,16 +77,18 @@ App.use("/india_result", IndiaResultrouter)
 // ===============================
 let flage=1
 cron.schedule("*/30 * * * *", async () => {
-  // console.log("Running cron at:", new Date().toLocaleTimeString());
+ 
 
-  const assets = new Set();
+ let assets = new Set();
 
-  const rawNews = []
+ let rawNews = []
 if(flage){
  rawNews= await fetchAllNews();
+console.log("Running cron gnews :", new Date().toLocaleTimeString());
  flage=0
 }else{
   rawNews=await finhubMAIN()
+   console.log("Running cron finhub :", new Date().toLocaleTimeString());
   flage=1
 }
  

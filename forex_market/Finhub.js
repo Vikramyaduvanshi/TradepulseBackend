@@ -2,7 +2,7 @@ require("dotenv").config();
 const axios = require("axios");
 const { getNewsContent } = require("./newscontent");
 
-const API_KEY = process.env.FINNHUB_KEY  // key ab .env se aayegi (neeche note dekho)
+const API_KEY = process.env.FINNHUB_KEY// key ab .env se aayegi (neeche note dekho)
 const MAX_AGE_HOURS = 24;
 
 // keyword: weight (kitna market-moving hai, 1-5)
@@ -159,8 +159,9 @@ async function finhubMAIN() {
   const rawData = await fetchData();
   const cleanedNews = await cleanData(rawData);
 
-  console.log("RAW:", rawData.length, "| CLEANED:", cleanedNews.length);
-  console.log(JSON.stringify(cleanedNews.slice(0, 2), null, 2));
+  // console.log("RAW:", rawData.length, "| CLEANED:", cleanedNews.length);
+  // console.log(JSON.stringify(cleanedNews.slice(0, 2), null, 2));
+  return cleanedNews.slice(0,7)
 }
 
 module.exports = { finhubMAIN };

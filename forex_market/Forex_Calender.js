@@ -31,6 +31,7 @@ function getForexFactoryWeekString() {
 }
 
 async function getForexFactoryCalendar(weekStr) {
+  console.log(weekStr)
   try {
     const result = await fetch(`https://calenderforexfatory.onrender.com/weak_calender?weak=${weekStr}`);
     if (!result.ok) {
@@ -70,7 +71,7 @@ async function CalenderHandleWithUpsert() {
   try {
     const weekStr = getForexFactoryWeekString(); // Generates "sep13.2026"
     const todayDateStr = getIndiaDateTimeFormatted(); // Generates "Thu Sep 17"
-
+console.log(todayDateStr)
    const calendars = await getForexFactoryCalendar(weekStr);
 
 
@@ -109,6 +110,7 @@ async function CalenderHandleWithUpsert() {
     return [];
   }
 }
-// CalenderHandleWithUpsert()
 
-module.exports = CalenderHandleWithUpsert();
+CalenderHandleWithUpsert()
+
+// module.exports = CalenderHandleWithUpsert();

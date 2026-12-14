@@ -122,17 +122,17 @@ const fetchAllNews = async () => {
 
 async function Cleangnewsdata() {
   let arr= await fetchAllNews()
-//   let final= arr.map((v)=>{
-// let {title,description,content}=v
+  let final= arr.map((v)=>{
+let {title,description,content}=v
 
-// return {title,description,content}
-//   })
-console.log(arr)
-  // return final
+return {title,description,content}
+  })
+// console.log(arr)
+  return final
 }
 
 
-Cleangnewsdata()
+// Cleangnewsdata()
 
 
 

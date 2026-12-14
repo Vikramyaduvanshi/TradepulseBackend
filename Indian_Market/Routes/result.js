@@ -10,12 +10,15 @@ return res1
 }
 
 
+
 async function Getquestionaboutshare(id) {
 let data= await fetch(`https://api.stockedge.com/Api/SecurityDashboardApi/GetQnAsDataForSecurity/${id}?lang=en
 `)
 let res1= await data.json()
+
 return res1
 }     
+
 
 
 async function CompanyChartperfomance(id) {
@@ -23,10 +26,9 @@ async function CompanyChartperfomance(id) {
 let data= await fetch(`https://api.stockedge.com/Api/ListingDashboardApi/GetListingTechnicalPerformance/${id}?lang=en
 `)
 let res1= await data.json()
+
 return res1
 }
-
-
 
 async function CompanyFundamentals(id) {
     
